@@ -2,7 +2,7 @@ import { NextFunction, Response } from 'express';
 import { UnauthorizedError } from '../errors/AppError';
 import { BookingService } from '../services/BookingService';
 import { AuthenticatedRequest } from '../types';
-import { parsePositiveIntParam } from './EventController';
+import { parsePositiveIntParam } from '../utils/params';
 
 /**
  * HTTP controller for ticket booking, seat replenishment, and booking cancellation.

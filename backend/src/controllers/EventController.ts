@@ -1,18 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { ValidationError } from '../errors/AppError';
 import { EventService } from '../services/EventService';
-
-/**
- * Parses and validates positive integer route parameters (e.g., :id).
- */
-export function parsePositiveIntParam(rawValue: string | string[] | undefined, name = 'id'): number {
-  const value = Array.isArray(rawValue) ? rawValue[0] : rawValue;
-  const parsed = Number(value);
-  if (!value || !Number.isInteger(parsed) || parsed <= 0) {
-    throw new ValidationError(`Invalid ${name} parameter`);
-  }
-  return parsed;
-}
+import { parsePositiveIntParam } from '../utils/params';
 
 /**
  * HTTP controller for event management and discovery endpoints.

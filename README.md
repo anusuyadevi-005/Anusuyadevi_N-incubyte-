@@ -29,7 +29,7 @@ The repository is structured into two cleanly decoupled applications:
     - `src/errors/` — Typed operational `AppError` hierarchy (`ValidationError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`)
     - `src/seed.ts` — Idempotent startup seeding for default Admin, Demo User, and sample upcoming events
 - **`frontend/`** — React 19 + TypeScript + Vite + Tailwind CSS SPA
-  - Modular UI components under `src/components/` (`AuthPanel`, `Navbar`, `EventSearchBar`, `EventCard`, `BookTicketsModal`, `MyBookingsView`, `AdminEventsView`, `EventFormModal`, `AddSeatsModal`)
+  - Modular UI components under `src/components/` (`AuthPanel`, `Navbar`, `EventSearchBar`, `EventCard`, `BookTicketsModal`, `MyBookingsView`, `ETicketModal`, `AdminEventsView`, `EventFormModal`, `AddSeatsModal`)
   - Typed API client in `src/api/client.ts`
 - **`docs/screenshots/`** — Screenshots captured from the live running application
 - **`prompts/`** — Complete, unedited AI session transcript exported directly from the tool
@@ -51,6 +51,8 @@ The repository is structured into two cleanly decoupled applications:
    - Past events (`dateTime <= now`) cannot be booked.
    - Bookings run inside a database transaction (`prisma.$transaction`) with conditional seat decrementing and store `totalPrice` calculated at the time of booking (`ticketPrice * tickets`), `bookedAt`, and `status` (`confirmed` / `cancelled`).
    - Only the user who created a booking can cancel it, and only before the event starts. Cancellation sets status to `cancelled`, restores seats to `seatsAvailable`, and prevents double cancellation.
+4. **Digital E-Ticket Pass & QR Verification**
+   - Every confirmed booking in **My Bookings** includes a **View E-Ticket** pass modal featuring a scannable QR code (`qrcode`), unique Pass ID (`SP-<EVENT_CODE>-<BOOKING_ID>`), ticket holder details, PNG QR download, and print-ready ticket view.
 
 ---
 
@@ -124,11 +126,11 @@ cd frontend && npm run build && npm run preview
 See the complete test breakdown and coverage summary in [TEST_REPORT.md](./TEST_REPORT.md).
 
 ```bash
-# Run backend tests with coverage (32/32 passing, 92.65% statement coverage)
+# Run backend tests with coverage (34/34 passing across 5 suites)
 cd backend
 npm run test:coverage
 
-# Run frontend component tests (5/5 passing)
+# Run frontend tests (6/6 passing)
 cd frontend
 npm test
 ```
@@ -149,7 +151,10 @@ npm test
 ### 4. My Bookings & Cancellation
 ![My Bookings](./docs/screenshots/04-my-bookings.png)
 
-### 5. Admin Event Studio (Create, Update, Add Seats, Delete)
+### 5. Digital E-Ticket Pass (QR Code & Print/Download)
+![Digital E-Ticket QR Pass](./docs/screenshots/06-eticket-qr-pass.png)
+
+### 6. Admin Event Studio (Create, Update, Add Seats, Delete)
 ![Admin Event Studio](./docs/screenshots/05-admin-studio.png)
 
 ---

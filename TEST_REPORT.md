@@ -4,9 +4,9 @@
 
 | Suite | Runner | Test Files / Suites | Tests Passed | Tests Failed | Coverage (Statements / Functions) |
 | --- | --- | --- | --- | --- | --- |
-| Backend API & Business Logic | Jest + Supertest (`npm run test:coverage`) | 4 suites passed | 32 passed | 0 failed | 92.65% statements / 100% functions |
-| Frontend React Components | Vitest + React Testing Library (`npm test`) | 1 file passed | 5 passed | 0 failed | Component behavioral tests |
-| **Total** | **Jest + Vitest** | **5 suites passed** | **37 passed** | **0 failed** | — |
+| Backend API & Business Logic | Jest + Supertest (`npm run test:coverage`) | 5 suites passed | 34 passed | 0 failed | 92.65% statements / 100% functions |
+| Frontend React Components | Vitest + React Testing Library (`npm test`) | 1 file passed | 6 passed | 0 failed | Component behavioral tests |
+| **Total** | **Jest + Vitest** | **6 suites passed** | **40 passed** | **0 failed** | — |
 
 ---
 
@@ -17,7 +17,7 @@ Command executed in `backend/`:
 npm run test:coverage
 ```
 
-### Passing Suites & Cases (32 / 32)
+### Passing Suites & Cases (34 / 34)
 1. **`tests/auth.test.ts` (10 tests)**
    - Registers a new user, hashes password, and returns JWT without exposing `passwordHash`
    - Normalizes email casing and prevents `ADMIN` role escalation on public registration
@@ -52,6 +52,10 @@ npm run test:coverage
    - Verifies idempotent database seeding (`seedInitialData`)
    - Verifies malformed `:id` parameter rejection (`400`) and missing resource responses (`404`)
 
+5. **`tests/concurrency.test.ts` (2 tests)**
+   - Fires 10 parallel `POST /api/events/:id/book` requests for the last 4 seats via `Promise.all` and verifies 4 succeed, 6 are rejected, 0 server errors occur, and `seatsAvailable` stops at `0`
+   - Fires 5 parallel 2-ticket booking requests against 3 available seats and verifies exactly 1 succeeds and `seatsAvailable` becomes `1`
+
 ### Backend Coverage Breakdown
 - `src/app.ts`: 100% statements, 100% functions
 - `src/seed.ts`: 100% statements, 100% functions
@@ -70,9 +74,10 @@ Command executed in `frontend/`:
 npm test
 ```
 
-### Passing Cases (5 / 5)
+### Passing Cases (6 / 6)
 1. `EventCard` enables booking for upcoming available events and disables the button for sold-out (`0` seats) or already-started events
 2. `BookTicketsModal` updates live total price and submits the chosen ticket count
 3. `MyBookingsView` renders the `Cancel` button exclusively for confirmed future bookings
 4. `Navbar` hides `Admin Studio` for regular users and displays it for admins
 5. `AuthPanel` toggles cleanly between Sign In and Create Account registration forms
+6. `MyBookingsView` & `ETicketModal` show `View E-Ticket` only for confirmed bookings and render Pass ID, ticket holder details, and the generated QR code image

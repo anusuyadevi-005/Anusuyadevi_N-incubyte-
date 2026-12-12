@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthPanel } from '../components/AuthPanel';
 import { BookTicketsModal } from '../components/BookTicketsModal';
+import { ETicketModal } from '../components/ETicketModal';
 import { EventCard } from '../components/EventCard';
 import { MyBookingsView } from '../components/MyBookingsView';
 import { Navbar } from '../components/Navbar';
@@ -149,5 +150,65 @@ describe('Frontend Components', () => {
     expect(screen.queryByLabelText(/full name/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /create account/i }));
     expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
+  });
+
+  it('shows View E-Ticket button only for confirmed bookings and renders QR pass modal', async () => {
+    const user = userEvent.setup();
+    const onViewTicket = vi.fn();
+
+    const confirmedBooking: BookingItem = {
+      id: 10,
+      userId: 2,
+      eventId: 1,
+      tickets: 2,
+      totalPrice: 150,
+      status: 'confirmed',
+      bookedAt: new Date().toISOString(),
+      event: sampleEvent,
+    };
+
+    const cancelledBooking: BookingItem = {
+      id: 11,
+      userId: 2,
+      eventId: 2,
+      tickets: 1,
+      totalPrice: 75,
+      status: 'cancelled',
+      bookedAt: new Date().toISOString(),
+      event: { ...sampleEvent, id: 2, eventCode: 'CON-2026-02', name: 'Cancelled Show' },
+    };
+
+    render(
+      <MyBookingsView
+        bookings={[confirmedBooking, cancelledBooking]}
+        loading={false}
+        onCancelBooking={vi.fn()}
+        onViewTicket={onViewTicket}
+      />
+    );
+
+    const viewTicketButtons = screen.getAllByRole('button', { name: /view e-ticket/i });
+    expect(viewTicketButtons).toHaveLength(1);
+
+    await user.click(viewTicketButtons[0]);
+    expect(onViewTicket).toHaveBeenCalledWith(confirmedBooking);
+
+    render(
+      <ETicketModal
+        booking={confirmedBooking}
+        holder={{ id: 2, name: 'Alex Rivera', email: 'alex@eventhub.local', role: 'USER' }}
+        onClose={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText(/Pass ID: SP-CON-2026-01-0010/i)).toBeInTheDocument();
+    expect(screen.getByText('Alex Rivera')).toBeInTheDocument();
+    expect(screen.getByText('2 Guests')).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('img', { name: /QR code for SP-CON-2026-01-0010/i })
+      ).toBeInTheDocument();
+    });
   });
 });

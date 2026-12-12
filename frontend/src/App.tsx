@@ -5,6 +5,7 @@ import { AddSeatsModal } from './components/AddSeatsModal';
 import { AdminEventsView } from './components/AdminEventsView';
 import { AuthPanel } from './components/AuthPanel';
 import { BookTicketsModal } from './components/BookTicketsModal';
+import { ETicketModal } from './components/ETicketModal';
 import { EventCard } from './components/EventCard';
 import { EventFormModal } from './components/EventFormModal';
 import { EventSearchBar } from './components/EventSearchBar';
@@ -39,6 +40,7 @@ export function App() {
   const [loadingBookings, setLoadingBookings] = useState(false);
 
   const [bookingTarget, setBookingTarget] = useState<EventItem | null>(null);
+  const [eTicketTarget, setETicketTarget] = useState<BookingItem | null>(null);
   const [eventFormTarget, setEventFormTarget] = useState<EventItem | null | undefined>(undefined);
   const [addSeatsTarget, setAddSeatsTarget] = useState<EventItem | null>(null);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -323,6 +325,7 @@ export function App() {
               bookings={bookings}
               loading={loadingBookings}
               onCancelBooking={handleCancelBooking}
+              onViewTicket={(booking) => setETicketTarget(booking)}
             />
           </div>
         )}
@@ -345,6 +348,14 @@ export function App() {
           event={bookingTarget}
           onClose={() => setBookingTarget(null)}
           onConfirm={handleConfirmBooking}
+        />
+      )}
+
+      {eTicketTarget && (
+        <ETicketModal
+          booking={eTicketTarget}
+          holder={user}
+          onClose={() => setETicketTarget(null)}
         />
       )}
 

@@ -2,11 +2,15 @@ import cors from 'cors';
 import express, { Express } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { AuthController } from './controllers/AuthController';
+import { EventController } from './controllers/EventController';
 import { createAuthMiddleware } from './middleware/authMiddleware';
 import { errorHandler } from './middleware/errorHandler';
+import { PrismaEventRepository } from './repositories/EventRepository';
 import { PrismaUserRepository } from './repositories/UserRepository';
 import { createAuthRouter } from './routes/authRoutes';
+import { createEventRouter } from './routes/eventRoutes';
 import { AuthService } from './services/AuthService';
+import { EventService } from './services/EventService';
 
 export interface AppDependencies {
   prisma: PrismaClient;
@@ -32,7 +36,12 @@ export function createApp({ prisma, jwtSecret }: AppDependencies): Express {
   const authenticate = createAuthMiddleware(authService);
   const authController = new AuthController(authService);
 
+  const eventRepository = new PrismaEventRepository(prisma);
+  const eventService = new EventService(eventRepository);
+  const eventController = new EventController(eventService);
+
   app.use('/api/auth', createAuthRouter(authController, authenticate));
+  app.use('/api/events', createEventRouter(eventController, authenticate));
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Endpoint not found' });

@@ -240,30 +240,31 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Navbar user={user} activeTab={activeTab} onChangeTab={setActiveTab} onLogout={handleLogout} />
+    <div className="min-h-screen bg-slate-50 print:min-h-0 print:bg-white">
+      <div className="print:hidden">
+        <Navbar user={user} activeTab={activeTab} onChangeTab={setActiveTab} onLogout={handleLogout} />
 
-      {toast && (
-        <div className="fixed bottom-5 right-5 z-50">
-          <div
-            role="status"
-            className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold shadow-lg ${
-              toast.type === 'success'
-                ? 'bg-emerald-600 text-white'
-                : 'bg-rose-600 text-white'
-            }`}
-          >
-            {toast.type === 'success' ? (
-              <CheckCircle2 className="h-4 w-4" />
-            ) : (
-              <AlertCircle className="h-4 w-4" />
-            )}
-            <span>{toast.message}</span>
+        {toast && (
+          <div className="fixed bottom-5 right-5 z-50">
+            <div
+              role="status"
+              className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold shadow-lg ${
+                toast.type === 'success'
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-rose-600 text-white'
+              }`}
+            >
+              {toast.type === 'success' ? (
+                <CheckCircle2 className="h-4 w-4" />
+              ) : (
+                <AlertCircle className="h-4 w-4" />
+              )}
+              <span>{toast.message}</span>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {activeTab === 'events' && (
           <div className="space-y-6">
             <section className="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-8 text-white shadow-lg">
@@ -341,7 +342,8 @@ export function App() {
             onDeleteClick={handleDeleteEvent}
           />
         )}
-      </main>
+        </main>
+      </div>
 
       {bookingTarget && (
         <BookTicketsModal

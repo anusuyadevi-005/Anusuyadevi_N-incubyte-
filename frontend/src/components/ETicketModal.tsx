@@ -56,14 +56,24 @@ export function ETicketModal({ booking, holder, onClose }: ETicketModalProps) {
     link.click();
   };
 
+  const handlePrintPass = () => {
+    const previousTitle = document.title;
+    document.title = `${passReference} - ${booking.event.name}`;
+    try {
+      window.print();
+    } finally {
+      document.title = previousTitle;
+    }
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm print:static print:bg-white print:p-0"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm print:static print:inset-auto print:block print:bg-white print:p-0"
       role="dialog"
       aria-modal="true"
       aria-labelledby="eticket-modal-title"
     >
-      <div className="w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl print:shadow-none">
+      <div className="w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl print:mx-auto print:border print:border-slate-300 print:shadow-none">
         {/* Top Ticket Header */}
         <div className="relative bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-6 py-5 text-white">
           <div className="flex items-start justify-between gap-4">
@@ -199,7 +209,7 @@ export function ETicketModal({ booking, holder, onClose }: ETicketModalProps) {
               </button>
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={handlePrintPass}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
               >
                 <Printer className="h-3.5 w-3.5" />

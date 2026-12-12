@@ -210,5 +210,10 @@ describe('Frontend Components', () => {
         screen.getByRole('img', { name: /QR code for SP-CON-2026-01-0010/i })
       ).toBeInTheDocument();
     });
+
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => {});
+    await user.click(screen.getByRole('button', { name: /print pass/i }));
+    expect(printSpy).toHaveBeenCalledTimes(1);
+    printSpy.mockRestore();
   });
 });

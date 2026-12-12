@@ -14,12 +14,43 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-20deg);
   }
 }
 
 .animate-badge-float {
-  animation: badge-float 3.5s ease-in-out infinite;
+  animation: badge-float 4s ease-in-out infinite;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradient-flow 4.5s ease infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 4.2s ease-in-out infinite;
 }
 
 @media print {

@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Lock, Mail, Sparkles, Ticket, User as UserIcon } from 'lucide-react';
 import { api, ApiError } from '../api/client';
 import { User } from '../types';
+import { DeveloperBadge } from './DeveloperBadge';
 
 interface AuthPanelProps {
   onAuthenticated: (token: string, user: User) => void;
@@ -207,6 +208,8 @@ export function AuthPanel({ onAuthenticated }: AuthPanelProps) {
           </form>
         </div>
       </div>
+
+      <DeveloperBadge variant="dark" />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthPanel } from '../components/AuthPanel';
 import { BookTicketsModal } from '../components/BookTicketsModal';
+import { DeveloperBadge } from '../components/DeveloperBadge';
 import { ETicketModal } from '../components/ETicketModal';
 import { EventCard } from '../components/EventCard';
 import { MyBookingsView } from '../components/MyBookingsView';
@@ -215,5 +216,11 @@ describe('Frontend Components', () => {
     await user.click(screen.getByRole('button', { name: /print pass/i }));
     expect(printSpy).toHaveBeenCalledTimes(1);
     printSpy.mockRestore();
+  });
+
+  it('renders subtle DeveloperBadge attribution cleanly', () => {
+    render(<DeveloperBadge variant="light" />);
+    expect(screen.getByText(/developed by/i)).toBeInTheDocument();
+    expect(screen.getByText('Anusuyadevi')).toBeInTheDocument();
   });
 });

@@ -5,6 +5,7 @@ import { AddSeatsModal } from './components/AddSeatsModal';
 import { AdminEventsView } from './components/AdminEventsView';
 import { AuthPanel } from './components/AuthPanel';
 import { BookTicketsModal } from './components/BookTicketsModal';
+import { DeveloperBadge } from './components/DeveloperBadge';
 import { ETicketModal } from './components/ETicketModal';
 import { EventCard } from './components/EventCard';
 import { EventFormModal } from './components/EventFormModal';
@@ -343,6 +344,7 @@ export function App() {
           />
         )}
         </main>
+        <DeveloperBadge variant="light" />
       </div>
 
       {bookingTarget && (

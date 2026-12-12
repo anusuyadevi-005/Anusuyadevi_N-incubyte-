@@ -8,6 +8,20 @@
   }
 }
 
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-badge-float {
+  animation: badge-float 3.5s ease-in-out infinite;
+}
+
 @media print {
   @page {
     margin: 12mm;

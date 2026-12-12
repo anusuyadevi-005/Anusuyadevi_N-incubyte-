@@ -2,6 +2,8 @@
 
 A full-stack **Event Ticket Booking System** built with **Test-Driven Development (TDD)**, clean layered architecture (SOLID), persistent **SQLite** storage via **Prisma**, a **Node.js / TypeScript / Express** REST API secured with **JWT**, and a responsive **React + TypeScript + Tailwind CSS** single-page application.
 
+**Live Application:** https://stagepass-frontend-y08b.onrender.com
+
 ---
 
 ## Table of Contents
